@@ -1,0 +1,45 @@
+# Sprint 3A: Mobile App Frontend & Data Models
+
+## Dates
+12-12-2026 – [End Date]
+
+## Goal
+Build the Android mobile application frontend (Dashboard, Collection History, Statistics) using Jetpack Compose and a mock repository (`FakeBinRepository`), setting up the frontend so it's ready to plug into Firestore during Sprint 3B.
+
+> **Note on Sprint Re-ordering:** Due to delayed delivery of the weighing plate and bin prototype (unavailable until 10-01-2027), Sprint 3A (Frontend) was brought forward during the semester break. The automated lid mechanism (PIR + servo) was officially descoped with supervisor approval to focus on digitalizing paper and metal recycling records.
+
+## Tasks
+
+### Architecture & Data Layer
+- [X] Create Android Studio project (Kotlin + Jetpack Compose)
+- [X] Define `Bin` and `WeightLog` data models (paper and metal only; 10kg capacity)
+- [X] Create `BinRepository` interface and `FakeBinRepository` with dummy data (Paper Bin & Metal Bin)
+- [X] Implement `DashboardViewModel` exposing `StateFlow` for real-time UI updates
+
+### Dashboard UI
+- [X] Build Dashboard screen with Paper Bin and Metal Bin cards
+- [X] Display current weight (kg), capacity (10kg), and percentage full
+- [X] Implement Green/Yellow/Red color-coding logic (≥90% red / "Needs emptying")
+- [ ] Add Share button (Intent.ACTION_SEND sharing text/CSV summary)
+- [ ] Add top banner / snackbar alert when any bin is ≥ 90%
+
+### Collection History & Navigation
+- [X] Add bottom navigation bar (Dashboard / History)
+- [X] Build Collection History screen listing dummy `WeightLog` records (date, bin, weight, department/section)
+- [ ] Statistics dashboard: total weight recycled (paper vs metal) and monthly trend chart
+
+### Authentication UI
+- [ ] Login / Register / Logout UI screens (mock auth for now; Firebase Auth integration in Sprint 3B)
+
+### Documentation & Version Control
+- [X] Update `README.md` to reflect approved scope change (lid descoped, focus on data digitalization)
+- [ ] Commit and push frontend baseline to repository
+- [ ] Document Sprint 3A progress
+
+## Challenges Faced
+- Need to keep ESP32 PlatformIO project and Android project separate within the same Git repository to avoid build/root conflicts.
+
+## Lessons Learned
+- Using the repository pattern (`BinRepository` interface) allows UI development to proceed completely independently of hardware and backend readiness; swapping `FakeBinRepository` for `FirestoreBinRepository` in January will require zero UI changes.
+- State-driven UI in Jetpack Compose (`StateFlow` + `collectAsStateWithLifecycle`) naturally fits real-time IoT dashboard requirements.
+- Keeping documentation and README aligned with approved scope changes is essential for Viva consistency.

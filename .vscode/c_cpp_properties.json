@@ -10,6 +10,8 @@
             "includePath": [
                 "C:/Users/user/Desktop/Computing project 1/Project/MAL3018-Computing-Project-BSSE2506036/include",
                 "C:/Users/user/Desktop/Computing project 1/Project/MAL3018-Computing-Project-BSSE2506036/src",
+                "C:/Users/user/Desktop/Computing project 1/Project/MAL3018-Computing-Project-BSSE2506036/.pio/libdeps/esp32dev/HX711/src",
+                "C:/Users/user/Desktop/Computing project 1/Project/MAL3018-Computing-Project-BSSE2506036/.pio/libdeps/esp32dev/ArduinoJson/src",
                 "C:/Users/user/Desktop/Computing project 1/Project/MAL3018-Computing-Project-BSSE2506036/.pio/libdeps/esp32dev/Firebase Arduino Client Library for ESP8266 and ESP32/src",
                 "C:/Users/user/.platformio/packages/framework-arduinoespressif32/libraries/Ethernet/src",
                 "C:/Users/user/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",
@@ -247,6 +249,8 @@
                 "path": [
                     "C:/Users/user/Desktop/Computing project 1/Project/MAL3018-Computing-Project-BSSE2506036/include",
                     "C:/Users/user/Desktop/Computing project 1/Project/MAL3018-Computing-Project-BSSE2506036/src",
+                    "C:/Users/user/Desktop/Computing project 1/Project/MAL3018-Computing-Project-BSSE2506036/.pio/libdeps/esp32dev/HX711/src",
+                    "C:/Users/user/Desktop/Computing project 1/Project/MAL3018-Computing-Project-BSSE2506036/.pio/libdeps/esp32dev/ArduinoJson/src",
                     "C:/Users/user/Desktop/Computing project 1/Project/MAL3018-Computing-Project-BSSE2506036/.pio/libdeps/esp32dev/Firebase Arduino Client Library for ESP8266 and ESP32/src",
                     "C:/Users/user/.platformio/packages/framework-arduinoespressif32/libraries/Ethernet/src",
                     "C:/Users/user/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",

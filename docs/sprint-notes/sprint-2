@@ -1,19 +1,28 @@
-## Sprint 2: Sensor Integration (Load Cell + HX711, PIR Sensor, Servo Motor)
+# Sprint 2: Sensor Integration
 
 ## Dates
-15-10-2026 - []
+15-10-2026 – [End Date]
 
 ## Goal
-ESP32 must read accurate weight data from the load cell, detect motion from the PIR sensor, control the servo motor for lid opening, and transmit real sensor data to Firebase Firestore.
+ESP32 must read accurate weight data from the load cell and transmit real data to Firebase Firestore.
 
 ## Tasks
-- [X] Successfully wire Load Cell + HX711 to ESP32 and test its initial responsiveness
-- [] Write Load Cell Calibration Code
-- [] Calibrate Load Cell
-- [] successfully connect PIR Sensor to ESP32
-- [] Write PIR Detection Code, so that it detect motion and print status to Serial Monitor
-- [] Write Servo Control Code; Open lid when motion detected, close after delay
-- [] Combine load cell, PIR, and servo into one
-- [] Update Firebase write code, replace Test Data with Real Sensor Data
-- [] Test End-to-End
-- [] Document Sprint Progress
+
+### Load Cell + HX711
+- [X] Wire Load Cell + HX711 to ESP32 and test initial responsiveness
+- [ ] Write load cell calibration code
+- [ ] Calibrate load cell using known weights
+- [ ] Verify accuracy: 1kg weight reads 1.0kg ± 5%
+- [ ] Design a flat weighing platform for the recyclable bags based on PKT's workflow.
+
+### Integration
+- [ ] Update Firebase write code; replace simulated test data with real weight readings from the load cell.
+- [ ] Implement a "Tare" (reset to zero) button or logic so the scale can be zeroed before weighing each bag.
+- [ ] Test end-to-end: Place weight on scale -> ESP32 reads weight -> Firebase updates in real-time.
+- [ ] Document sprint progress.
+
+
+## Challenges Faced
+
+
+## Lessons Learned

@@ -1,0 +1,23 @@
+# Sprint 1: Cloud Database & Data Transmission
+
+## Dates
+14-10-2026 - 15-10-2026
+
+## Goal
+Establish reliable data pipeline from ESP32 to Firebase Firestore.
+
+## Tasks
+- [x] Set up PlatformIO with ESP32 board support
+- [x] Connect ESP32 to Wi-Fi successfully
+- [x] Authenticate with Firebase
+- [x] Write test data to Firestore
+- [x] Verify that data appears and updates in Firebase Console
+- [X] Document Sprint Progress
+
+## Challenges Faced
+- ESP32 had a hard time running 5GHz wifi, causing it to stuck at 'connecting wifi' during serial monitor. Solution: Switch to 2.4GHz wifi.
+- Upload failed with "Wrong boot mode detected". Solution: Manually held the BOOT button, pressed and released EN, then released BOOT before uploading.
+
+## Lessons Learned
+- The ESP32 only supports 2.4GHz Wi-Fi, not 5GHz.
+- Wifi SSID and passwords will need to be updated when moved to different locations for now.
