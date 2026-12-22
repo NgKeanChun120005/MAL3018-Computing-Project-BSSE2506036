@@ -1,5 +1,6 @@
 package com.example.ibinandroid.ui.history
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -15,19 +16,46 @@ import java.util.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HistoryScreen(viewModel: DashboardViewModel = viewModel()) {
+fun HistoryScreen(
+    onOpenStats: () -> Unit = {},
+    viewModel: DashboardViewModel = viewModel()
+) {
     val logs by viewModel.logs.collectAsStateWithLifecycle()
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Collection History") }) }
+        topBar = { TopAppBar(title = { Text("Reports & Logs") }) }
     ) { padding ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
                 .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            // Statistics entry card
+            item {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onOpenStats() }
+                ) {
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("Statistics", style = MaterialTheme.typography.titleMedium)
+                            Text("Facility manager · Weekly overview", style = MaterialTheme.typography.bodySmall)
+                        }
+                        Text(">")
+                    }
+                }
+            }
+
+            item {
+                Text("Recent collection logs", style = MaterialTheme.typography.titleMedium)
+            }
+
             items(logs) { log ->
                 val formatter = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault())
                 Card(modifier = Modifier.fillMaxWidth()) {
