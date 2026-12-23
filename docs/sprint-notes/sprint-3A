@@ -20,20 +20,20 @@ Build the Android mobile application frontend (Dashboard, Collection History, St
 - [X] Build Dashboard screen with Paper Bin and Metal Bin cards
 - [X] Display current weight (kg), capacity (10kg), and percentage full
 - [X] Implement Green/Yellow/Red color-coding logic (≥90% red / "Needs emptying")
-- [ ] Add Share button (Intent.ACTION_SEND sharing text/CSV summary)
-- [ ] Add top banner / snackbar alert when any bin is ≥ 90%
+- [X] Add Share button (Intent.ACTION_SEND sharing text/CSV summary)
+- [X] Add top banner / snackbar alert when any bin is ≥ 90%
 
 ### Collection History & Navigation
 - [X] Add bottom navigation bar (Dashboard / History)
 - [X] Build Collection History screen listing dummy `WeightLog` records (date, bin, weight, department/section)
-- [ ] Statistics dashboard: total weight recycled (paper vs metal) and monthly trend chart
+- [X] Statistics dashboard: total weight recycled (paper vs metal) and monthly trend chart
 
 ### Authentication UI
-- [ ] Login / Register / Logout UI screens (mock auth for now; Firebase Auth integration in Sprint 3B)
+- [X] Login / Register / Logout UI screens (mock auth for now; Firebase Auth integration in Sprint 3B)
 
 ### Documentation & Version Control
 - [X] Update `README.md` to reflect approved scope change (lid descoped, focus on data digitalization)
-- [ ] Commit and push frontend baseline to repository
+- [X] Commit and push frontend baseline to repository
 - [ ] Document Sprint 3A progress
 
 ## Challenges Faced

@@ -3,20 +3,19 @@ package com.example.ibinandroid
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.ibinandroid.ui.auth.LoginScreen
 import com.example.ibinandroid.ui.dashboard.DashboardScreen
 import com.example.ibinandroid.ui.history.HistoryScreen
+import com.example.ibinandroid.ui.profile.ProfileScreen
 import com.example.ibinandroid.ui.stats.StatisticsScreen
 
 class MainActivity : ComponentActivity() {
@@ -25,37 +24,26 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme {
                 Surface {
-                    AppNavigation()
+                    AppRoot()
                 }
             }
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProfileScreen() {
-    Scaffold(
-        topBar = { TopAppBar(title = { Text("Profile") }) }
-    ) { padding ->
-        androidx.compose.foundation.layout.Column(
-            modifier = Modifier
-                .padding(padding)
-                .padding(16.dp)
-        ) {
-            Text("Facility Staff (Mock User)", style = MaterialTheme.typography.titleMedium)
-            Spacer(modifier = Modifier.height(8.dp))
-            Text("Role: Cleaning Staff / Facility Manager", style = MaterialTheme.typography.bodySmall)
-            Spacer(modifier = Modifier.height(16.dp))
-            Button(onClick = { /* Mock logout */ }) {
-                Text("Logout")
-            }
-        }
+fun AppRoot() {
+    var isLoggedIn by remember { mutableStateOf(false) }
+
+    if (!isLoggedIn) {
+        LoginScreen(onLoginSuccess = { isLoggedIn = true })
+    } else {
+        AppNavigation(onLogout = { isLoggedIn = false })
     }
 }
 
 @Composable
-fun AppNavigation() {
+fun AppNavigation(onLogout: () -> Unit) {
     val navController = rememberNavController()
     val items = listOf(
         NavItem("Home", "dashboard"),
@@ -64,8 +52,6 @@ fun AppNavigation() {
     )
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
-
-    // Hide bottom bar on sub-screens like Stats
     val showBottomBar = currentRoute in items.map { it.route }
 
     Scaffold(
@@ -102,7 +88,9 @@ fun AppNavigation() {
             composable("stats") {
                 StatisticsScreen(onBack = { navController.popBackStack() })
             }
-            composable("profile") { ProfileScreen() }
+            composable("profile") {
+                ProfileScreen(onLogout = onLogout)
+            }
         }
     }
 }
