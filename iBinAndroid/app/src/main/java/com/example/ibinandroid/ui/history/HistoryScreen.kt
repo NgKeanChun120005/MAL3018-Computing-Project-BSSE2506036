@@ -1,6 +1,8 @@
 package com.example.ibinandroid.ui.history
 
-import android.content.Intent
+import android.graphics.Paint
+import android.graphics.pdf.PdfDocument
+import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -14,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ibinandroid.ui.dashboard.DashboardViewModel
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -26,55 +29,56 @@ fun HistoryScreen(
     val logs by viewModel.logs.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
-    val totalPaper = logs.filter { it.binId.contains("paper") }.sumOf { it.weightKg }
+    val paperLogs = logs.filter { it.binId.contains("paper") }
+    val totalPaper = paperLogs.sumOf { it.weightKg }
     val totalMetal = logs.filter { it.binId.contains("metal") }.sumOf { it.weightKg }
-    val totalAll = totalPaper + totalMetal
+    val totalA4 = totalPaper / 6.9
 
-    fun shareReport() {
-        val totalPaper = logs.filter { it.binId.contains("paper") }.sumOf { it.weightKg }
-        val totalMetal = logs.filter { it.binId.contains("metal") }.sumOf { it.weightKg }
-        val totalAll = totalPaper + totalMetal
-        val dateFmt = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
+    fun exportPdf() {
+        val pdf = PdfDocument()
+        val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+        val page = pdf.startPage(pageInfo)
+        val canvas = page.canvas
 
-        // 1. Build CSV
-        val csv = buildString {
-            appendLine("Date,Bin ID,Material,Weight (kg),Department,Section,PIC")
-            logs.sortedBy { it.timestamp }.forEach { log ->
-                val material = if (log.binId.contains("paper")) "Paper" else "Metal"
-                appendLine(
-                    "${dateFmt.format(Date(log.timestamp))},${log.binId},$material," +
-                            "${"%.2f".format(log.weightKg)},${log.departmentSnapshot},${log.sectionSnapshot},${log.pic}"
-                )
-            }
-            appendLine()
-            appendLine("Summary")
-            appendLine("Total Paper (kg),${"%.2f".format(totalPaper)}")
-            appendLine("Total Metal (kg),${"%.2f".format(totalMetal)}")
-            appendLine("Total Recycled (kg),${"%.2f".format(totalAll)}")
-            appendLine("Total Collections,${logs.size}")
+        val titlePaint = Paint().apply { textSize = 20f }
+        val bodyPaint = Paint().apply { textSize = 13f }
+
+        var y = 40f
+        canvas.drawText("iBin Recycling Report", 40f, y, titlePaint); y += 30f
+        canvas.drawText(
+            "Generated: ${SimpleDateFormat("dd MMM yyyy HH:mm", Locale.getDefault()).format(Date())}",
+            40f, y, bodyPaint
+        ); y += 24f
+        canvas.drawText(
+            "Total Paper/Carton: ${"%.2f".format(totalPaper)} kg (${"%.2f".format(totalA4)} A4 reams)",
+            40f, y, bodyPaint
+        ); y += 20f
+        canvas.drawText("Total Metal: ${"%.2f".format(totalMetal)} kg", 40f, y, bodyPaint); y += 20f
+        canvas.drawText("Total Collections: ${logs.size}", 40f, y, bodyPaint); y += 30f
+        canvas.drawText("Department | Weight (kg) | Qty A4 (ream)", 40f, y, bodyPaint); y += 20f
+
+        paperLogs.groupBy { it.departmentSnapshot }.forEach { (dept, items) ->
+            val w = items.sumOf { it.weightKg }
+            val reams = w / 6.9
+            canvas.drawText(
+                "$dept | ${"%.2f".format(w)} kg | ${"%.2f".format(reams)} reams",
+                40f, y, bodyPaint
+            )
+            y += 18f
         }
 
-        // 2. Write to cache
-        val file = java.io.File(context.cacheDir, "ibin_report_${System.currentTimeMillis()}.csv")
-        file.writeText(csv)
+        pdf.finishPage(page)
+        val reportDir = context.getExternalFilesDir(null) ?: context.filesDir
+        val file = File(reportDir, "ibin_report_${System.currentTimeMillis()}.pdf")
+        file.outputStream().use { pdf.writeTo(it) }
+        pdf.close()
 
-        // 3. Get content URI
-        val uri = androidx.core.content.FileProvider.getUriForFile(
-            context,
-            "${context.packageName}.fileprovider",
-            file
-        )
+        Toast.makeText(context, "PDF saved: ${file.absolutePath}", Toast.LENGTH_LONG).show()
+    }
 
-        // 4. Build share intent
-        val summary = "iBin Recycling Report\nTotal: ${"%.2f".format(totalAll)} kg (Paper ${"%.2f".format(totalPaper)} kg, Metal ${"%.2f".format(totalMetal)} kg)\nCollections: ${logs.size}"
-        val intent = Intent(Intent.ACTION_SEND).apply {
-            type = "text/csv"
-            putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_SUBJECT, "iBin Recycling Report")
-            putExtra(Intent.EXTRA_TEXT, summary)
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-        context.startActivity(Intent.createChooser(intent, "Share report"))
+    fun onShareClicked() {
+        // Delayed until clear confirmations to Facebook / HQ workflow
+        Toast.makeText(context, "Share Report", Toast.LENGTH_SHORT).show()
     }
 
     Scaffold(
@@ -87,7 +91,6 @@ fun HistoryScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Selected period totals
             item {
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(16.dp)) {
@@ -101,25 +104,24 @@ fun HistoryScreen(
                 }
             }
 
-            // Export / Share buttons
             item {
                 OutlinedButton(
-                    onClick = { /* Placeholder for PDF export in Sprint 3B */ },
+                    onClick = { exportPdf() },
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text("Export as PDF")
                 }
             }
+
             item {
                 OutlinedButton(
-                    onClick = { shareReport() },
+                    onClick = { onShareClicked() },
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text("Share Reports")
                 }
             }
 
-            // Statistics entry card
             item {
                 Card(
                     modifier = Modifier

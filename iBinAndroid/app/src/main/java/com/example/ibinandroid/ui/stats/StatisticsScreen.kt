@@ -45,6 +45,7 @@ fun StatisticsScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            // Row 1: Total Recycled + Collections
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 SummaryCard(
                     title = "Total Recycled",
@@ -58,6 +59,7 @@ fun StatisticsScreen(
                 )
             }
 
+            // Row 2: Paper + Metal + Qty A4
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 SummaryCard(
                     title = "Paper",
@@ -72,7 +74,47 @@ fun StatisticsScreen(
                     modifier = Modifier.weight(1f)
                 )
             }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                SummaryCard(
+                    title = "Qty A4 (ream)",
+                    value = "${"%.2f".format(stats.totalA4Reams)}",
+                    accent = Color(0xFF1976D2),
+                    modifier = Modifier.weight(1f)
+                )
+                SummaryCard(
+                    title = "Paper/Carton",
+                    value = "${"%.2f".format(stats.totalPaperKg / 6.9)} reams",
+                    modifier = Modifier.weight(1f)
+                )
+            }
 
+            // Total Weight by Department Card
+            Card(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Total Weight by Department (Paper/Carton)", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(8.dp))
+                    if (stats.byDepartment.isEmpty()) {
+                        Text("No paper/carton data yet")
+                    } else {
+                        stats.byDepartment.forEach { d ->
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 4.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(d.department, style = MaterialTheme.typography.bodyMedium)
+                                Text(
+                                    "${"%.1f".format(d.weightKg)} kg · ${"%.2f".format(d.a4Reams)} reams",
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Monthly trend card
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text("Paper vs Metal collected", style = MaterialTheme.typography.titleMedium)

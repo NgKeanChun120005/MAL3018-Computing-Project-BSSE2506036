@@ -34,10 +34,11 @@ Build the Android mobile application frontend (Dashboard, Collection History, St
 ### Documentation & Version Control
 - [X] Update `README.md` to reflect approved scope change (lid descoped, focus on data digitalization)
 - [X] Commit and push frontend baseline to repository
-- [ ] Document Sprint 3A progress
 
 ## Challenges Faced
 - Need to keep ESP32 PlatformIO project and Android project separate within the same Git repository to avoid build/root conflicts.
+
+- PDF export without third-party libraries using `android.graphics.pdf.PdfDocument`.
 
 ## Lessons Learned
 - Using the repository pattern (`BinRepository` interface) allows UI development to proceed completely independently of hardware and backend readiness; swapping `FakeBinRepository` for `FirestoreBinRepository` in January will require zero UI changes.
